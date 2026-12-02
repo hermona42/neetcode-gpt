@@ -5,7 +5,10 @@ from numpy.typing import NDArray
 class Solution:
 
     def sigmoid(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
-        return np.round(1.0 / (1.0 + np.exp(-z)), 5)
+        arr = np.asarray(z, dtype=np.float64)
+        result = 1.0 / (1.0 + np.exp(-arr))
+        return np.round(result, 5)
 
     def relu(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
-        return np.maximum(0.0, z)
+        arr = np.asarray(z, dtype=np.float64)
+        return np.maximum(0.0, arr)
